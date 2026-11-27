@@ -1,0 +1,16 @@
+{
+  "name": "Vad fattas i raden?",
+  "short_name": "Vad fattas?",
+  "description": "Kotten lägger en rad i ett mönster, filten kommer och en sak försvinner. Hittar du den som fattas?",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e2eef7",
+  "theme_color": "#e2eef7",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
