@@ -723,14 +723,14 @@
 
   function drawHUD(t) {
     var s = clamp(Math.min(W, H) / 760, 0.72, 1.15);
-    var pad = 14 * s;
+    var pad = Math.max(80, 14 * s);
     var titel = G.fas === 'fest' ? 'FEST!' : 'Vad fattas i raden?';
     var fs = Math.round(19 * s);
     ctx.font = '800 ' + fs + 'px "Trebuchet MS", ui-rounded, system-ui, sans-serif';
     var r = L.starR * 0.78;
     var gap = r * 2.4;
     var starW = gap * 5 + r * 2;
-    var tw = Math.min(W - pad * 2, ctx.measureText(titel).width + 30 * s + starW + 16 * s);
+    var tw = Math.min(W - pad - 14 * s, ctx.measureText(titel).width + 30 * s + starW + 16 * s);
     var ph = 40 * s;
     rr(pad, pad, tw, ph, ph / 2, 'rgba(255,250,243,0.9)');
     textFit(titel, pad + 16 * s + ctx.measureText(titel).width / 2, pad + ph / 2,
