@@ -1,5 +1,5 @@
-const CACHE = 'kotten-vadfattas-v4';
-const ASSETS = ["sma-ljud.js", "app.js", "index.html", "kotten.js", "larare.html", "manifest.webmanifest", "icon-180.png", "icon-512.png", "ljud/lines.js", "ljud/rosten.js"];
+const CACHE = 'kotten-vadfattas-v5';
+const ASSETS = ["sma-ljud.js", "app.js", "index.html", "kotten.js", "kotten/hej-utan.svg", "larare.html", "manifest.webmanifest", "icon-180.png", "icon-512.png", "ljud/lines.js", "ljud/rosten.js"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
