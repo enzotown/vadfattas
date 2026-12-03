@@ -838,13 +838,15 @@
 
   function drawFest(t) {
     var pw = Math.min(W - 32, 540), ph = Math.min(150, L.trayH * 0.62);
+    /* höj rutan så att knappen inte hamnar över den lilla texten */
+    var r = clamp(ph * 0.22, 26, 42), underFs = Math.round(pw * 0.040);
+    ph = Math.max(ph, (2 * r + 20 + 0.6 * underFs) / 0.56);
     var px = W / 2 - pw / 2, py = L.trayTop - ph - 10;
     rr(px + 5, py + 8, pw, ph, 26, 'rgba(30,46,40,0.20)');
     rr(px, py, pw, ph, 26, COL.cream);
     textFit('Sex rader! Nu är det fest!', W / 2, py + ph * 0.22, pw - 34, Math.round(pw * 0.070), COL.ink, 800);
     textFit('Lägg sakerna i en egen rad. Tryck för att höra namnet.', W / 2, py + ph * 0.44, pw - 40, Math.round(pw * 0.040), COL.muted, 700);
 
-    var r = clamp(ph * 0.22, 26, 42);
     var cx = px + 26 + r, cy = py + ph - r - 14;
     var pul = 1 + 0.035 * Math.sin(t * 6.2);
     attKnaApp(cx, cy, r, pul);
