@@ -7,6 +7,9 @@
 (function () {
   'use strict';
 
+  // Skolappar's snippet (kotten.js from skolappar.org): rounds for a teacher's class mode
+  const report = (name, value) => window.skolappar?.event(name, value);
+
   var cv = document.getElementById('c');
   var ctx = cv.getContext('2d');
   var errs = [];
@@ -48,6 +51,7 @@
     drag: null,            // {typ,x,y,fromIdx,moved,s}
     vald: -1,
     forsok: 0,
+    forstaForsok: 0,       // rader rätt på första försöket (för Skolappars klassläge)
     hint: false,
     t0: 0,
     gnistor: []
@@ -250,8 +254,10 @@
     G.fas = 'spel';
     G.rond = 0;
     G.stjarnor = 0;
+    G.forstaForsok = 0;
     G.rad = [];
     G.bricka = [];
+    report('round_start');   // a round = one game of six rows
     nyRond();
   }
 
@@ -278,6 +284,7 @@
     G.phase = 'ratt';
     G.t0 = now;
     G.stjarnor++;
+    if (G.forsok === 0) G.forstaForsok++;
     G.rad[G.bortaIdx].borta = false;
     var s = G.rad[G.bortaIdx];
     for (var i = 0; i < 16; i++) {
@@ -293,6 +300,7 @@
 
   function felSvar() {
     G.forsok++;
+    report('hint');   // a wrong card: the child tries again
     nej();
     if (G.forsok >= 2) G.hint = true;
     say('Oj, prova igen!', true);
@@ -988,6 +996,7 @@
       say('Vad fattas i raden?', true);
     } else if (G.phase === 'ratt' && k > 1.6) {
       if (G.rond >= 6) {
+        report('round_done', Math.round(100 * G.forstaForsok / G.rond));
         tillFest();
       } else {
         nyRond();
